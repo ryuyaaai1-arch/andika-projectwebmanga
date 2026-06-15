@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>MangaWorld - Vagabond Theme</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8B0000;
+            --secondary: #D4AF37;
+            --bg-dark: #0a0a0a;
+            --bg-card: #151515;
+            --bg-light: #1a1a1a;
+            --text-primary: #f5f5f5;
+            --text-secondary: #b0b0b0;
+            --border: #2a2a2a;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Georgia', 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%);
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 99;
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(139, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: var(--secondary);
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-container input {
+            padding: 10px 15px 10px 35px;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            width: 280px;
+            background: var(--bg-light);
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+
+        .search-container input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 12px rgba(139, 0, 0, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--border);
+            background: var(--bg-light);
+            color: var(--text-primary);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .btn-icon:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            height: 50vh;
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2) 0%, rgba(212, 175, 55, 0.05) 100%), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><line x1="0" y1="0" x2="100" y2="100" stroke="%23333" stroke-width="0.5"/><line x1="100" y1="0" x2="0" y2="100" stroke="%23333" stroke-width="0.5"/></svg>');
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 20px rgba(139, 0, 0, 0.5);
+        }
+
+        .hero h1 span {
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .btn-primary:hover {
+            background: #a80000;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(139, 0, 0, 0.4);
+        }
+
+        .btn-secondary {
+            padding: 12px 30px;
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: var(--bg-dark);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== FILTERS ===== */
+        .filter-section {
+            padding: 30px 5%;
+            background: var(--bg-light);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .filter-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .sort-select {
+            margin-left: auto;
+        }
+
+        .sort-select select {
+            padding: 8px 12px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .sort-select select:hover {
+            border-color: var(--primary);
+        }
+
+        /* ===== GRID ===== */
+        .grid {
+            padding: 40px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 28px;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.03);
+            border-color: var(--primary);
+            box-shadow: 0 15px 40px rgba(139, 0, 0, 0.3);
+        }
+
+        .card-image {
+            position: relative;
+            height: 320px;
+            overflow: hidden;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s;
+        }
+
+        .card:hover img {
+            transform: scale(1.1) rotate(1deg);
+        }
+
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            transition: opacity 0.4s;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .overlay-buttons {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .btn-read {
+            flex: 1;
+            padding: 10px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-read:hover {
+            background: #a80000;
+        }
+
+        .btn-bookmark {
+            width: 40px;
+            height: 40px;
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .btn-bookmark.active {
+            background: var(--secondary);
+            color: var(--bg-dark);
+        }
+
+        .card-info {
+            padding: 16px;
+        }
+
+        .manga-tag {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .manga-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--text-primary);
+        }
+
+        .manga-meta {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .manga-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+        }
+
+        .stars {
+            color: var(--secondary);
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 12px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+        }
+
+        .modal-header {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .modal-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: #a80000;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .modal-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .modal-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .rating-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .modal-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-actions a,
+        .modal-actions button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-size: 13px;
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-read-btn {
+            background: var(--primary);
+            color: white !important;
+        }
+
+        .modal-read-btn:hover {
+            background: #a80000;
+        }
+
+        .modal-bookmark-btn {
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary) !important;
+        }
+
+        .modal-bookmark-btn:hover {
+            background: var(--secondary);
+            color: var(--bg-dark) !important;
+        }
+
+        .modal-bookmark-btn.active {
+            background: var(--secondary);
+            color: var(--bg-dark) !important;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%);
+            border-top: 2px solid var(--primary);
+            padding: 40px 5%;
+            margin-top: 60px;
+        }
+
+        .footer-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-gallery img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            opacity: 0.6;
+            transition: all 0.4s;
+            border: 1px solid var(--border);
+        }
+
+        .footer-gallery img:hover {
+            opacity: 1;
+            transform: translateY(-8px) scale(1.1);
+            border-color: var(--primary);
+            box-shadow: 0 12px 30px rgba(139, 0, 0, 0.4);
+        }
+
+        .footer-content {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .footer-content h2 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            color: var(--secondary);
+        }
+
+        .footer-content p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .footer-menu {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-menu a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-menu a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            margin-top: 25px;
+            text-align: center;
+            color: #555;
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+            font-size: 12px;
+        }
+
+        /* ===== NOTIFICATION ===== */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            animation: slideInRight 0.4s ease-out;
+            z-index: 300;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 16px;
+                padding: 20px 5%;
+            }
+
+            .search-container input {
+                width: 100%;
+            }
+
+            .header-controls {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .filter-section {
+                overflow-x: auto;
+            }
+
+            .filter-buttons {
+                white-space: nowrap;
+            }
+
+            .modal-content {
+                max-width: 90%;
+            }
+
+            .footer-gallery {
+                gap: 10px;
+            }
+
+            .footer-gallery img {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo">Manga<span>World</span></div>
+        <div class="header-controls">
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search" placeholder="Cari manga...">
+            </div>
+            <div class="header-buttons">
+                <button class="btn-icon" id="bookmarkBtn" title="Bookmark" onclick="toggleBookmarkPage()">🔖</button>
+                <button class="btn-icon" onclick="toggleDarkMode()" title="Mode">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Read <span>Manga</span></h1>
+            <p>Temukan manga favoritmu dan masuki dunia petualangan baru</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToGrid()">Jelajahi Sekarang</button>
+                <button class="btn-secondary">Terbaru</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTERS -->
+    <section class="filter-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+            <div>
+                <div class="filter-title">Genre</div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterByGenre('all', this)">Semua</button>
+                    <button class="filter-btn" onclick="filterByGenre('romance', this)">Romance</button>
+                    <button class="filter-btn" onclick="filterByGenre('gl', this)">GL</button>
+                    <button class="filter-btn" onclick="filterByGenre('yuri', this)">Yuri</button>
+                    <button class="filter-btn" onclick="filterByGenre('echi', this)">Echi</button>
+                    <button class="filter-btn" onclick="filterByGenre('comedi', this)">Comedy</button>
+                    <button class="filter-btn" onclick="filterByGenre('drama', this)">Drama</button>
+                    <button class="filter-btn" onclick="filterByGenre('slice of life', this)">Slice of Life</button>
+                    <button class="filter-btn" onclick="filterByGenre('adult', this)">Adult</button>
+                    <button class="filter-btn" onclick="filterByGenre('completed', this)">Completed</button>
+                    <button class="filter-btn" onclick="filterByGenre('ongoing', this)">Ongoing</button>
+                </div>
+            </div>
+            <div class="sort-select">
+                <select id="sortSelect" onchange="sortManga(this.value)">
+                    <option value="newest">Terbaru</option>
+                    <option value="popular">Populer</option>
+                    <option value="rating">Rating Tertinggi</option>
+                    <option value="title">Judul A-Z</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- GRID -->
+    <section class="grid" id="grid"></section>
+
+    <!-- MODAL -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <img id="modalImage" src="" alt="">
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-meta" id="modalMeta"></div>
+                <div class="modal-rating">
+                    <span class="stars" id="modalStars">★★★★☆</span>
+                    <span class="rating-value" id="modalRating">4.5/5</span>
+                    <span style="color: var(--text-secondary); font-size: 12px;">(2.3K reviews)</span>
+                </div>
+                <p class="modal-description" id="modalDescription"></p>
+                <div class="modal-actions">
+                    <a class="modal-read-btn" id="modalReadLink" href="#" target="_blank" rel="noopener noreferrer">Baca Sekarang</a>
+                    <button class="modal-bookmark-btn" id="modalBookmarkBtn" onclick="toggleModalBookmark()">+ Bookmark</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE FEATURES -->
+    <section style="padding: 40px 5%; background: var(--bg-light); border-top: 2px solid var(--primary);">
+        <div style="font-size:14px; text-transform:uppercase; letter-spacing:2px; color:var(--secondary); font-weight:bold; margin-bottom:20px;">✨ Fitur Interaktif</div>
+        <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+          --red: #8B0000;
+          --gold: #D4AF37;
+          --dark: #0a0a0a;
+          --card: #151515;
+          --light: #1a1a1a;
+          --text: #f5f5f5;
+          --muted: #888;
+          --border: #2a2a2a;
+        }
+        h2.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+
+        .iw-tabs { display:flex; gap:8px; padding:0 0 1rem; flex-wrap:wrap; }
+        .iw-tab { padding:8px 16px; border-radius:20px; border:1px solid var(--border); background:#111; color:var(--muted); cursor:pointer; font-size:13px; transition:all .3s; }
+        .iw-tab:hover { border-color:var(--red); color:white; }
+        .iw-tab.active { background:var(--red); color:white; border-color:var(--red); }
+
+        .iw-panel { display:none; padding:1rem 0; }
+        .iw-panel.active { display:block; }
+
+        /* RANDOM PICKER */
+        .picker-wrap { text-align:center; padding:1rem 0; }
+        .roulette-track { overflow:hidden; height:280px; border-radius:12px; border:2px solid var(--red); background:#111; position:relative; cursor:pointer; }
+        .roulette-inner { display:flex; flex-direction:column; transition:transform .8s cubic-bezier(.25,.46,.45,.94); }
+        .roulette-item { height:280px; flex-shrink:0; position:relative; }
+        .roulette-item img { width:100%; height:100%; object-fit:cover; opacity:.85; }
+        .roulette-item .ri-info { position:absolute; bottom:0; left:0; right:0; padding:12px; background:linear-gradient(transparent,rgba(0,0,0,.9)); }
+        .roulette-item .ri-title { font-size:18px; font-weight:bold; color:white; }
+        .roulette-item .ri-sub { font-size:13px; color:var(--gold); }
+        .roulette-overlay { position:absolute; top:0; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.4); transition:opacity .3s; }
+        .roulette-overlay.hidden { opacity:0; pointer-events:none; }
+        .spin-btn { padding:14px 40px; background:var(--red); color:white; border:none; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; letter-spacing:1px; transition:all .3s; margin-top:16px; }
+        .spin-btn:hover { background:#a80000; transform:translateY(-2px); }
+        .spin-btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+        .result-card { margin-top:16px; background:#111; border:1px solid var(--border); border-radius:10px; padding:16px; display:none; }
+        .result-card.show { display:block; animation:iwFadeUp .4s ease; }
+        @keyframes iwFadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+        .result-title { font-size:18px; font-weight:bold; margin-bottom:6px; color:var(--gold); }
+        .result-meta { font-size:13px; color:var(--muted); margin-bottom:10px; }
+        .result-desc { font-size:13px; color:#ccc; line-height:1.6; margin-bottom:12px; }
+        .result-actions { display:flex; gap:10px; }
+        .btn-iw-read { padding:10px 20px; background:var(--red); color:white; border:none; border-radius:6px; cursor:pointer; font-size:13px; font-weight:bold; text-decoration:none; transition:all .3s; }
+        .btn-iw-read:hover { background:#a80000; }
+
+        /* MOOD MATCH */
+        .mood-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; margin-bottom:16px; }
+        .mood-card { padding:16px 10px; border-radius:10px; border:2px solid transparent; background:#111; text-align:center; cursor:pointer; transition:all .3s; }
+        .mood-card:hover { border-color:var(--red); }
+        .mood-card.selected { border-color:var(--gold); background:#1a1500; }
+        .mood-icon { font-size:28px; margin-bottom:6px; }
+        .mood-label { font-size:12px; color:var(--muted); }
+        .mood-results { display:none; }
+        .mood-results.show { display:block; animation:iwFadeUp .4s ease; }
+        .mood-recs { display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:12px; margin-top:12px; }
+        .mood-rec { border-radius:8px; overflow:hidden; border:1px solid var(--border); cursor:pointer; transition:all .3s; position:relative; }
+        .mood-rec:hover { border-color:var(--red); transform:translateY(-4px); }
+        .mood-rec img { width:100%; height:140px; object-fit:cover; }
+        .mood-rec-title { padding:8px; font-size:12px; font-weight:bold; background:#111; }
+        .match-pct { position:absolute; top:6px; right:6px; background:var(--red); color:white; font-size:11px; padding:2px 7px; border-radius:10px; font-weight:bold; }
+        .mood-btn { padding:10px 24px; background:var(--red); color:white; border:none; border-radius:6px; cursor:pointer; font-size:13px; font-weight:bold; margin-top:12px; transition:all .3s; }
+        .mood-btn:hover { background:#a80000; }
+
+        /* GALLERY MOSAIC */
+        .gallery-header { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; align-items:center; }
+        .gallery-label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+        .view-btn { padding:6px 14px; border:1px solid var(--border); background:transparent; color:var(--muted); border-radius:6px; cursor:pointer; font-size:12px; transition:all .3s; }
+        .view-btn:hover, .view-btn.active { border-color:var(--gold); color:var(--gold); }
+        .mosaic { display:grid; gap:6px; }
+        .mosaic.grid3 { grid-template-columns:repeat(3,1fr); }
+        .mosaic.grid4 { grid-template-columns:repeat(4,1fr); }
+        .mosaic.grid2 { grid-template-columns:repeat(2,1fr); }
+        .mosaic-item { position:relative; overflow:hidden; border-radius:6px; cursor:pointer; }
+        .mosaic-item img { width:100%; display:block; transition:transform .4s; }
+        .mosaic.grid3 .mosaic-item img { height:130px; object-fit:cover; }
+        .mosaic.grid4 .mosaic-item img { height:110px; object-fit:cover; }
+        .mosaic.grid2 .mosaic-item img { height:180px; object-fit:cover; }
+        .mosaic-item:hover img { transform:scale(1.08); }
+        .mosaic-hover { position:absolute; inset:0; background:rgba(139,0,0,.75); opacity:0; transition:opacity .3s; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8px; }
+        .mosaic-item:hover .mosaic-hover { opacity:1; }
+        .mosaic-hover .mh-title { font-size:13px; font-weight:bold; color:white; margin-bottom:4px; }
+        .mosaic-hover .mh-stars { color:var(--gold); font-size:14px; }
+        .mosaic-hover .mh-tag { font-size:11px; color:#ddd; margin-top:4px; }
+        .iw-lightbox { position:fixed; inset:0; background:rgba(0,0,0,.92); display:none; align-items:center; justify-content:center; z-index:999; }
+        .iw-lightbox.open { display:flex; }
+        .lb-content { max-width:460px; width:90%; background:#111; border-radius:12px; overflow:hidden; border:1px solid var(--border); position:relative; animation:iwFadeUp .3s ease; }
+        .lb-img { width:100%; height:260px; object-fit:cover; }
+        .lb-info { padding:16px; }
+        .lb-title { font-size:18px; font-weight:bold; color:var(--gold); margin-bottom:6px; }
+        .lb-meta { font-size:13px; color:var(--muted); margin-bottom:10px; }
+        .lb-desc { font-size:13px; color:#ccc; line-height:1.6; margin-bottom:12px; }
+        .lb-close { position:absolute; top:10px; right:10px; width:32px; height:32px; background:var(--red); border:none; color:white; border-radius:50%; cursor:pointer; font-size:18px; display:flex; align-items:center; justify-content:center; transition:all .3s; }
+        .lb-close:hover { transform:rotate(90deg); }
+        .lb-actions { display:flex; gap:10px; }
+
+        /* QUIZ */
+        .quiz-wrap { max-width:520px; margin:0 auto; }
+        .quiz-progress { height:4px; background:#222; border-radius:2px; margin-bottom:16px; }
+        .quiz-progress-bar { height:100%; background:var(--red); border-radius:2px; transition:width .4s; }
+        .quiz-q { font-size:16px; font-weight:bold; margin-bottom:16px; color:white; line-height:1.5; }
+        .quiz-opts { display:flex; flex-direction:column; gap:8px; margin-bottom:16px; }
+        .quiz-opt { padding:12px 16px; background:#111; border:1px solid var(--border); border-radius:8px; cursor:pointer; font-size:14px; color:var(--muted); transition:all .3s; text-align:left; }
+        .quiz-opt:hover { border-color:var(--red); color:white; }
+        .quiz-opt.chosen { border-color:var(--gold); color:var(--gold); background:#1a1500; }
+        .quiz-nav { display:flex; gap:10px; justify-content:flex-end; }
+        .quiz-next { padding:10px 24px; background:var(--red); color:white; border:none; border-radius:6px; cursor:pointer; font-size:13px; font-weight:bold; transition:all .3s; }
+        .quiz-next:hover { background:#a80000; }
+        .quiz-next:disabled { opacity:.4; cursor:not-allowed; }
+        .quiz-result { text-align:center; animation:iwFadeUp .4s ease; }
+        .qr-title { font-size:22px; font-weight:bold; color:var(--gold); margin-bottom:8px; }
+        .qr-sub { font-size:14px; color:var(--muted); margin-bottom:16px; }
+        .qr-cover { width:140px; height:200px; object-fit:cover; border-radius:8px; border:2px solid var(--red); margin:0 auto 16px; display:block; }
+        .qr-desc { font-size:13px; color:#ccc; line-height:1.6; margin-bottom:16px; text-align:left; background:#111; border-radius:8px; padding:14px; }
+        .quiz-restart { padding:10px 24px; background:transparent; color:var(--gold); border:2px solid var(--gold); border-radius:6px; cursor:pointer; font-size:13px; font-weight:bold; transition:all .3s; }
+        .quiz-restart:hover { background:var(--gold); color:#000; }
+        </style>
+
+        <h2 class="sr-only">MangaWorld — Fitur Interaktif: Random Picker, Mood Match, Gallery, dan Quiz</h2>
+
+        <div class="iw-tabs">
+          <button class="iw-tab active" onclick="iwSwitchTab('picker',this)">🎲 Random Pick</button>
+          <button class="iw-tab" onclick="iwSwitchTab('mood',this)">💫 Mood Match</button>
+          <button class="iw-tab" onclick="iwSwitchTab('gallery',this)">🖼 Gallery</button>
+          <button class="iw-tab" onclick="iwSwitchTab('quiz',this)">🎯 Quiz: Manga Apa Kamu?</button>
+        </div>
+
+        <!-- RANDOM PICKER -->
+        <div class="iw-panel active" id="iw-panel-picker">
+          <div class="picker-wrap">
+            <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Bingung mau baca apa? Spin dan biarkan takdir yang memilih!</p>
+            <div class="roulette-track" id="rouletteTrack">
+              <div class="roulette-inner" id="rouletteInner"></div>
+              <div class="roulette-overlay" id="rouletteOverlay">
+                <div style="color:white;font-size:15px;font-weight:bold;text-align:center">
+                  <div style="font-size:36px;margin-bottom:8px">🎲</div>
+                  Klik untuk Spin!
+                </div>
+              </div>
+            </div>
+            <button class="spin-btn" id="spinBtn" onclick="spinRoulette()">✨ Pilihkan Untuk Saya!</button>
+            <div class="result-card" id="resultCard">
+              <div class="result-title" id="resultTitle"></div>
+              <div class="result-meta" id="resultMeta"></div>
+              <div class="result-desc" id="resultDesc"></div>
+              <div class="result-actions">
+                <a class="btn-iw-read" id="resultLink" href="#" target="_blank">Baca Sekarang →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MOOD MATCH -->
+        <div class="iw-panel" id="iw-panel-mood">
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Lagi mood apa hari ini? Pilih dan kami rekomendasikan manga yang pas!</p>
+          <div class="mood-grid" id="moodGrid"></div>
+          <button class="mood-btn" onclick="getMoodRec()" id="moodMatchBtn">Temukan Manga Untukku →</button>
+          <div class="mood-results" id="moodResults">
+            <p style="font-size:13px;color:var(--gold);margin-bottom:4px;" id="moodResultLabel"></p>
+            <div class="mood-recs" id="moodRecs"></div>
+          </div>
+        </div>
+
+        <!-- GALLERY MOSAIC -->
+        <div class="iw-panel" id="iw-panel-gallery">
+          <div class="gallery-header">
+            <span class="gallery-label">Tampilan:</span>
+            <button class="view-btn active" onclick="setGrid(3,this)">3 Kolom</button>
+            <button class="view-btn" onclick="setGrid(4,this)">4 Kolom</button>
+            <button class="view-btn" onclick="setGrid(2,this)">2 Kolom</button>
+          </div>
+          <div class="mosaic grid3" id="mosaicGrid"></div>
+        </div>
+
+        <!-- QUIZ -->
+        <div class="iw-panel" id="iw-panel-quiz">
+          <div class="quiz-wrap">
+            <div class="quiz-progress"><div class="quiz-progress-bar" id="quizBar" style="width:0%"></div></div>
+            <div id="quizContent"></div>
+          </div>
+        </div>
+
+        <!-- LIGHTBOX -->
+        <div class="iw-lightbox" id="iwLightbox" onclick="closeLightbox(event)">
+          <div class="lb-content">
+            <button class="lb-close" onclick="closeLightbox()">✕</button>
+            <img class="lb-img" id="lbImg" src="" alt="">
+            <div class="lb-info">
+              <div class="lb-title" id="lbTitle"></div>
+              <div class="lb-meta" id="lbMeta"></div>
+              <div class="lb-desc" id="lbDesc"></div>
+              <div class="lb-actions">
+                <a class="btn-iw-read" id="lbLink" href="#" target="_blank">Baca Sekarang →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <script>
+        const iwMangaData = [
+          { id:1, title:"Bad Thinking Diary", cover:"img/9.jpg", genre:"GL · Yuri", chapter:60, rating:4.8, status:"Completed", desc:"Slow-burn Korean GL manhwa tentang dua sahabat yang batasnya mulai kabur. Intim, jujur, dan sangat emosional.", link:"https://vymanga.com/read/bad-thiknking-diary/1660112", mood:["sad","romantic","nostalgic"] },
+          { id:2, title:"Murmur", cover:"img/18.jpg", genre:"GL · Romance", chapter:21, rating:4.6, status:"Ongoing", desc:"Insomnia, suara ASMR, dan wajah yang tidak bisa dilupakan. Obsesi yang berbalut nostalgia.", link:"https://vymanga.com/read/murmur/2945155", mood:["sad","mysterious","bored"] },
+          { id:3, title:"My Drunken Boss", cover:"img/17.jpg", genre:"GL · Echi", chapter:53, rating:4.7, status:"Completed", desc:"Satu malam yang bikin segalanya berubah. Drama kantor yang panas dan penuh rahasia.", link:"https://vymanga.com/read/drunken-my-boss/2394281", mood:["excited","romantic","bored"] },
+          { id:4, title:"Lily of the Valley", cover:"img/20.jpg", genre:"GL · Romance", chapter:11, rating:4.9, status:"Ongoing", desc:"Gadis bangsawan yang dijual, istana megah, dan duchess yang berbahaya. Dark romance era fiksi.", link:"https://vymanga.com/read/lily-of-the-valley/2605250", mood:["mysterious","excited","romantic"] },
+          { id:5, title:"Ruthless", cover:"img/19.jpg", genre:"GL · Echi", chapter:139, rating:4.5, status:"Completed", desc:"139 chapter dari obsesi yang dalam. Dua wanita, satu dunia seni, dan keinginan yang tak bisa disembunyikan.", link:"https://vymanga.com/read/ruthless-uncensored/2047130", mood:["excited","bored","romantic"] },
+          { id:6, title:"Ring My Bell", cover:"img/25.jpg", genre:"GL · Romance", chapter:67, rating:4.7, status:"Ongoing", desc:"Komikus webtoon yang mencuri inspirasi dari tetangganya sendiri. Komedi romantis dengan chemistry yang natural.", link:"https://vymanga.com/read/ring-my-bell/1113615", mood:["happy","bored","romantic"] },
+          { id:7, title:"Love Only the Body", cover:"img/21.jpg", genre:"GL · Echi", chapter:8, rating:4.6, status:"Ongoing", desc:"Cinta yang membingungkan, tubuh yang jujur. Drama pendek yang intens.", link:"https://vymanga.com/read/love-only-the-body/1505004", mood:["romantic","sad","mysterious"] },
+          { id:8, title:"Yuri Is My Job!", cover:"img/28.jpg", genre:"GL · Comedy", chapter:75, rating:4.4, status:"Ongoing", desc:"Gadis yang merencanakan nikah kaya raya malah terjebak kerja di kafe yuri. Komedi dengan heart yang dalam.", link:"https://vymanga.com/read/yuri-is-my-job/690387", mood:["happy","bored","excited"] },
+          { id:9, title:"Kuzu Rouninsei", cover:"img/22.jpg", genre:"GL · Comedy", chapter:106, rating:4.8, status:"Ongoing", desc:"Ronin yang otaku jatuh cinta pada call-girl yang mirip waifu game-nya. Komedi yuri yang menggemaskan!", link:"https://vymanga.com/read/kuzu-rouninsei/1461366", mood:["happy","excited","bored"] },
+          { id:10, title:"Stop Fighting, Go to Bed", cover:"img/23.jpg", genre:"GL · Romance", chapter:50, rating:4.9, status:"Completed", desc:"Dua wanita yang terus bertengkar tapi tidak bisa berhenti kembali. The push-pull yang sangat menggemaskan.", link:"https://vymanga.com/read/stop-fighting-go-to-bed/3168164", mood:["happy","romantic","excited"] },
+          { id:11, title:"Yuri Love Slave", cover:"img/27.jpg", genre:"GL · Echi", chapter:18, rating:4.7, status:"Ongoing", desc:"Dua siswi SMA, sebuah buku manga, dan godaan yang tidak bisa diabaikan.", link:"https://vymanga.com/read/yuri-love-slave/1687131", mood:["excited","mysterious","romantic"] },
+          { id:12, title:"Rezu Fuuzoku Ansorojii", cover:"img/24.jpg", genre:"GL · Anthology", chapter:8, rating:4.6, status:"Ongoing", desc:"Antologi dari banyak seniman terbaik. Setiap chapter adalah cerita yang berdiri sendiri.", link:"https://mangak.io/rezu-fuuzoku-ansorojii/chapter-1", mood:["bored","happy","mysterious"] },
+          { id:13, title:"Wee", cover:"img/26.jpg", genre:"Comedy · Slice of Life", chapter:439, rating:4.9, status:"Ongoing", desc:"Kehidupan SMA yang penuh suka duka bersama teman-teman yang kocak dan absurd.", link:"https://www.webtoons.com/id/slice-of-life/wee/prolog/viewer?title_no=3085&episode_no=1", mood:["happy","bored","excited"] },
+          { id:14, title:"Tears on a Withered Flower", cover:"img/29.jpg", genre:"Romance · Drama · Adult", chapter:80, rating:5.0, status:"Ongoing", desc:"Perempuan yang hidupnya hancur karena pengkhianatan suami, lalu menemukan harapan dari orang yang tak terduga.", link:"https://qtoon.ai/read/8868-tears-on-a-withered-flower/8190063-chapter-1", mood:["sad","romantic","mysterious"] }
+        ];
+
+        const iwMoods = [
+          { id:"happy", icon:"😊", label:"Senang & Santai" },
+          { id:"sad", icon:"🥺", label:"Mellow & Haru" },
+          { id:"excited", icon:"🔥", label:"Penasaran & Deg-degan" },
+          { id:"romantic", icon:"💕", label:"Romantis" },
+          { id:"mysterious", icon:"🌙", label:"Gelap & Misterius" },
+          { id:"bored", icon:"😴", label:"Bosen, Bebas Aja" }
+        ];
+
+        const iwQuizQuestions = [
+          { q:"Kalau bisa milih setting cerita, kamu pilih mana?", opts:["Seoul modern, apartemen dan café","Era kerajaan fiksi","Sekolah menengah Jepang","Kantor & dunia kerja"] },
+          { q:"Chemistry yang paling bikin kamu halu?", opts:["Best friend jadi lebih dari sekedar teman","Boss × subordinate","Rival yang tersembunyi","Orang asing yang bertemu karena takdir"] },
+          { q:"Kalau membaca manga, kamu lebih suka yang gimana?", opts:["Slow burn yang menyiksa tapi rewarding","Langsung to the point dan seru","Komedi lucu tapi ada romancenya juga","Dark & intense dari awal sampai akhir"] },
+          { q:"Berapa chapter yang kamu sanggup baca sekaligus?", opts:["Apapun, yang penting bagus!","50+ chapter? Justru makin seru","Cukup 10-20 chapter dulu","Banyak banget, lebih baik yang pendek"] },
+          { q:"Kalau bisa pilih, kamu mau jadi karakter yang mana?", opts:["Yang diam-diam suka tapi nggak berani ngomong","Yang tegas dan selalu inisiatif","Yang lucu dan tidak sadar sudah jatuh cinta","Yang misterius dan punya banyak rahasia"] }
+        ];
+
+        const iwQuizResult = [
+          { key:"sad-romantic", titles:[1,2,7], label:"Pecinta Slow Burn", sub:"Kamu suka rasa sakit manis yang berlama-lama. Tiap detail kecil membuatmu baper lebih dari orang lain." },
+          { key:"excited-mysterious", titles:[4,5,11], label:"Dark Romance Enjoyer", sub:"Kamu suka tensi tinggi, power imbalance, dan cerita yang membuatmu sulit bernapas." },
+          { key:"happy-bored", titles:[8,9,13], label:"Komedi + Fluff Queen", sub:"Hidup sudah cukup berat. Kamu butuh manga yang membuatmu senyum dan gelak tawa." },
+          { key:"romantic-excited", titles:[3,10,14], label:"Romance Addict", sub:"Chemistry yang kuat dan momen-momen intim adalah makananmu sehari-hari." }
+        ];
+
+        let iwSelectedMoods = new Set();
+        let iwQuizAnswers = [];
+        let iwCurrentQ = 0;
+        let iwSpinning = false;
+        let iwCurrentMosaicGrid = 3;
+
+        function iwSwitchTab(id, btn) {
+          document.querySelectorAll('.iw-tab').forEach(t=>t.classList.remove('active'));
+          document.querySelectorAll('.iw-panel').forEach(p=>p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('iw-panel-'+id).classList.add('active');
+          if(id==='gallery') iwRenderMosaic();
+          if(id==='quiz') iwRenderQuiz();
+        }
+
+        function iwInitRoulette() {
+          const inner = document.getElementById('rouletteInner');
+          inner.innerHTML = '';
+          const items = [...iwMangaData, ...iwMangaData, ...iwMangaData];
+          items.forEach(m => {
+            const div = document.createElement('div');
+            div.className = 'roulette-item';
+            div.innerHTML = `<img src="${m.cover}" alt="${m.title}"><div class="ri-info"><div class="ri-title">${m.title}</div><div class="ri-sub">⭐ ${m.rating} · ${m.chapter} ch</div></div>`;
+            inner.appendChild(div);
+          });
+        }
+
+        function spinRoulette() {
+          if(iwSpinning) return;
+          iwSpinning = true;
+          const btn = document.getElementById('spinBtn');
+          const overlay = document.getElementById('rouletteOverlay');
+          btn.disabled = true;
+          btn.textContent = '🎲 Memutar...';
+          overlay.classList.add('hidden');
+          document.getElementById('resultCard').classList.remove('show');
+          const inner = document.getElementById('rouletteInner');
+          const chosen = iwMangaData[Math.floor(Math.random()*iwMangaData.length)];
+          const targetIdx = iwMangaData.indexOf(chosen) + iwMangaData.length;
+          const spinExtra = (Math.floor(Math.random()*3)+2)*iwMangaData.length;
+          const finalIdx = targetIdx + spinExtra;
+          inner.style.transition = 'transform 2s cubic-bezier(.25,.46,.45,.94)';
+          inner.style.transform = `translateY(-${finalIdx*280}px)`;
+          setTimeout(()=>{
+            inner.style.transition = 'none';
+            inner.style.transform = `translateY(-${iwMangaData.indexOf(chosen)*280}px)`;
+            iwSpinning = false;
+            btn.disabled = false;
+            btn.textContent = '✨ Spin Lagi!';
+            iwShowPickerResult(chosen);
+          }, 2100);
+        }
+
+        function iwShowPickerResult(m) {
+          document.getElementById('resultTitle').textContent = '✨ '+m.title;
+          document.getElementById('resultMeta').textContent = `⭐ ${m.rating} · ${m.chapter} Chapter · ${m.status} · ${m.genre}`;
+          document.getElementById('resultDesc').textContent = m.desc;
+          document.getElementById('resultLink').href = m.link;
+          document.getElementById('resultCard').classList.add('show');
+        }
+
+        function iwInitMoodGrid() {
+          const g = document.getElementById('moodGrid');
+          g.innerHTML = '';
+          iwMoods.forEach(mood => {
+            const d = document.createElement('div');
+            d.className = 'mood-card';
+            d.id = 'iw-mood-'+mood.id;
+            d.onclick = () => iwToggleMood(mood.id);
+            d.innerHTML = `<div class="mood-icon">${mood.icon}</div><div class="mood-label">${mood.label}</div>`;
+            g.appendChild(d);
+          });
+        }
+
+        function iwToggleMood(id) {
+          if(iwSelectedMoods.has(id)) { iwSelectedMoods.delete(id); document.getElementById('iw-mood-'+id).classList.remove('selected'); }
+          else { iwSelectedMoods.add(id); document.getElementById('iw-mood-'+id).classList.add('selected'); }
+        }
+
+        function getMoodRec() {
+          const res = document.getElementById('moodResults');
+          const recs = document.getElementById('moodRecs');
+          const label = document.getElementById('moodResultLabel');
+          if(iwSelectedMoods.size===0) {
+            label.textContent = '⚠ Pilih minimal satu mood dulu ya!';
+            res.classList.add('show');
+            recs.innerHTML='';
+            return;
+          }
+          const scored = iwMangaData.map(m => {
+            const matches = m.mood.filter(x=>iwSelectedMoods.has(x)).length;
+            const pct = Math.round((matches/m.mood.length)*100);
+            return { ...m, pct };
+          }).filter(m=>m.pct>0).sort((a,b)=>b.pct-a.pct).slice(0,6);
+          label.textContent = `Berdasarkan mood kamu, berikut rekomendasinya:`;
+          recs.innerHTML = '';
+          if(scored.length===0) {
+            recs.innerHTML = '<p style="color:var(--muted);font-size:13px;">Hmm, coba pilih mood yang berbeda!</p>';
+          } else {
+            scored.forEach(m => {
+              const d = document.createElement('div');
+              d.className = 'mood-rec';
+              d.innerHTML = `<img src="${m.cover}" alt="${m.title}"><div class="match-pct">${m.pct}%</div><div class="mood-rec-title">${m.title}</div>`;
+              d.onclick = () => iwOpenLightbox(m.id);
+              recs.appendChild(d);
+            });
+          }
+          res.classList.add('show');
+        }
+
+        function iwRenderMosaic() {
+          const grid = document.getElementById('mosaicGrid');
+          grid.className = 'mosaic grid'+iwCurrentMosaicGrid;
+          grid.innerHTML = '';
+          iwMangaData.forEach(m => {
+            const d = document.createElement('div');
+            d.className = 'mosaic-item';
+            const stars = '★'.repeat(Math.floor(m.rating))+'☆'.repeat(5-Math.floor(m.rating));
+            d.innerHTML = `<img src="${m.cover}" alt="${m.title}"><div class="mosaic-hover"><div class="mh-title">${m.title}</div><div class="mh-stars">${stars}</div><div class="mh-tag">${m.genre}</div></div>`;
+            d.onclick = () => iwOpenLightbox(m.id);
+            grid.appendChild(d);
+          });
+        }
+
+        function setGrid(n, btn) {
+          iwCurrentMosaicGrid = n;
+          document.querySelectorAll('.view-btn').forEach(b=>b.classList.remove('active'));
+          btn.classList.add('active');
+          iwRenderMosaic();
+        }
+
+        function iwOpenLightbox(id) {
+          const m = iwMangaData.find(x=>x.id===id);
+          document.getElementById('lbImg').src = m.cover;
+          document.getElementById('lbTitle').textContent = m.title;
+          document.getElementById('lbMeta').textContent = `⭐ ${m.rating} · ${m.chapter} Chapter · ${m.status} · ${m.genre}`;
+          document.getElementById('lbDesc').textContent = m.desc;
+          document.getElementById('lbLink').href = m.link;
+          document.getElementById('iwLightbox').classList.add('open');
+        }
+
+        function closeLightbox(e) {
+          if(!e || e.target.id==='iwLightbox' || (e.target.classList && e.target.classList.contains('lb-close'))) {
+            document.getElementById('iwLightbox').classList.remove('open');
+          }
+        }
+
+        function iwRenderQuiz() {
+          iwCurrentQ = 0; iwQuizAnswers = [];
+          iwShowQuestion();
+        }
+
+        function iwShowQuestion() {
+          const content = document.getElementById('quizContent');
+          const bar = document.getElementById('quizBar');
+          bar.style.width = (iwCurrentQ/iwQuizQuestions.length*100)+'%';
+          if(iwCurrentQ >= iwQuizQuestions.length) { iwShowQuizResult(); return; }
+          const q = iwQuizQuestions[iwCurrentQ];
+          content.innerHTML = `
+            <div class="quiz-q">Pertanyaan ${iwCurrentQ+1} dari ${iwQuizQuestions.length}: ${q.q}</div>
+            <div class="quiz-opts" id="quizOpts">
+              ${q.opts.map((o,i)=>`<button class="quiz-opt" onclick="iwSelectOpt(${i},this)">${o}</button>`).join('')}
+            </div>
+            <div class="quiz-nav">
+              <button class="quiz-next" id="quizNext" onclick="iwNextQ()" disabled>Lanjut →</button>
+            </div>
+          `;
+        }
+
+        function iwSelectOpt(i, btn) {
+          document.querySelectorAll('.quiz-opt').forEach(b=>b.classList.remove('chosen'));
+          btn.classList.add('chosen');
+          iwQuizAnswers[iwCurrentQ] = i;
+          document.getElementById('quizNext').disabled = false;
+        }
+
+        function iwNextQ() {
+          iwCurrentQ++;
+          iwShowQuestion();
+        }
+
+        function iwShowQuizResult() {
+          const scores = {0:0,1:0,2:0,3:0};
+          iwQuizAnswers.forEach((a)=>{
+            if(a===0) { scores[0]+=2; scores[2]+=1; }
+            else if(a===1) { scores[3]+=2; scores[1]+=1; }
+            else if(a===2) { scores[2]+=2; scores[0]+=1; }
+            else { scores[1]+=2; scores[3]+=1; }
+          });
+          const topKey = Object.keys(scores).sort((a,b)=>scores[b]-scores[a])[0];
+          const res = iwQuizResult[parseInt(topKey)];
+          const topManga = iwMangaData.find(m=>m.id===res.titles[0]);
+          document.getElementById('quizBar').style.width='100%';
+          const content = document.getElementById('quizContent');
+          content.innerHTML = `
+            <div class="quiz-result">
+              <div class="qr-title">Kamu adalah: "${res.label}"</div>
+              <div class="qr-sub">${res.sub}</div>
+              <img class="qr-cover" src="${topManga.cover}" alt="${topManga.title}">
+              <div class="qr-desc">
+                <strong style="color:var(--gold);">Manga terbaik untukmu:</strong><br><br>
+                ${res.titles.map(id=>{const m=iwMangaData.find(x=>x.id===id);return`• <strong style="color:white;">${m.title}</strong> — ${m.desc}`;}).join('<br><br>')}
+              </div>
+              <button class="quiz-restart" onclick="iwRenderQuiz()">Ulangi Quiz ↺</button>
+            </div>
+          `;
+        }
+
+        iwInitRoulette();
+        iwInitMoodGrid();
+        iwRenderMosaic();
+        iwRenderQuiz();
+        </script>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-gallery">
+            <img src="img/13.jpg" alt="">
+            <img src="img/14.jpg" alt="">
+            <img src="img/15.jpg" alt="">
+            <img src="img/16.jpg" alt="">
+        </div>
+
+        <div class="footer-content">
+            <h2>MangaWorld</h2>
+            <p>Read • Explore • Collection • Bookmark</p>
+            <div class="footer-menu">
+                <a href="#" onclick="event.preventDefault()">Home</a>
+                <a href="#" onclick="event.preventDefault()">Latest</a>
+                <a href="#" onclick="event.preventDefault()">Popular</a>
+                <a href="#" onclick="event.preventDefault()">Contact</a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            MangaWorld • Made with ❤️ • by ryuyaaa
+        </div>
+    </footer>
+
+    <script>
+        // Read links per manga ID
+        const readLinks = {
+            1:  "https://vymanga.com/read/bad-thiknking-diary/1660112",
+            2:  "https://vymanga.com/read/murmur/2945155",
+            3:  "https://vymanga.com/read/drunken-my-boss/2394281",
+            4:  "https://vymanga.com/read/lily-of-the-valley/2605250",
+            5:  "https://vymanga.com/read/ruthless-uncensored/2047130",
+            6:  "https://vymanga.com/read/ring-my-bell/1113615",
+            7:  "https://vymanga.com/read/love-only-the-body/1505004",
+            8:  "https://vymanga.com/read/yuri-is-my-job/690387",
+            9:  "https://vymanga.com/read/kuzu-rouninsei-jinsei-ga-tsurai-no-de-yoru-no-oneesan-wo-yondemita/1461366",
+            10: "https://vymanga.com/read/stop-fighting-go-to-bed/3168164",
+            11: "https://vymanga.com/read/yuri-love-slave-watashi-dake-no-iinchou/1687131",
+            12: "https://mangak.io/rezu-fuuzoku-ansorojii/chapter-1",
+            13: "https://www.webtoons.com/id/slice-of-life/wee/prolog/viewer?title_no=3085&episode_no=1",
+            14: "https://qtoon.ai/read/8868-tears-on-a-withered-flower/8190063-chapter-1",
+            15: ""
+        };
+
+        // Data Manga
+        const mangaData = [
+            {
+                id: 1,
+                title: "Bad thinking diary",
+                cover: "img/9.jpg",
+                genre: "Romance,gl,yuri,echi",
+                chapter: 60,
+                rating: 4.8,
+                status: "Completed",
+                author: "-",
+                description: "Bad Thinking Diary by Show Show is one of the most beloved Korean GL manhwa of the decade, a slow-burn, achingly intimate story about Yuna and the best friend whose kiss she can't stop thinking about. From sleepless high-school nights to messy young-adult mornings, the manhwa follows two girls discovering desire, denial, and what their bodies actually want when nobody's watching. Tender, explicit, and quietly devastating.",
+                views: "2.3M"
+            },
+            {
+                id: 2,
+                title: "Murmur",
+                cover: "img/18.jpg",
+                genre: "Romance,gl,yuri,echi",
+                chapter: 21,
+                rating: 4.6,
+                status: "Ongoing",
+                author: "-",
+                description: "Jina suffers from chronic insomnia and only falls asleep to ASMR videos by a YouTuber named NA. Then she notices the voice, the speech pattern, the beauty mark, all match Heo Jina, her high school classmate, and the very person whose absence she has been failing to forget. A 21-chapter Korean GL manhwa about obsession, nostalgia, and the revenge that hides inside both. By GALMA, serialized on Lezhin (2025).",
+                views: "1.8M"
+            },
+            {
+                id: 3,
+                title: "My drunken boss",
+                cover: "img/17.jpg",
+                genre: "Romance,gl,yuri,echi",
+                chapter: 53,
+                rating: 4.7,
+                status: "Completed",
+                author: "-",
+                description: "After a drunken night blurs the line between Cha Iseul and her subordinate, the two end up locked in an affair neither can name out loud. The boss-employee setup explodes from a single hangover into a long, explicit pornhwa about power, want, and the things grown women keep secret in a Seoul office. Season Two pushes harder: arranged marriages, political families, and a childhood friend waiting in the wings.",
+                views: "3.1M"
+            },
+            {
+                id: 4,
+                title: "Lily of the valley",
+                cover: "img/20.jpg",
+                genre: "Romance,gl,yuri,echi",
+                chapter: 11,
+                rating: 4.9,
+                status: "Ongoing",
+                author: "-",
+                description: "Lily, sold by her ruined father to settle his debts, is delivered to Duchess Rose's opulent mansion with only her childhood maid Anna at her side. What begins as servitude inside an aristocratic household turns into something far more dangerous as Rose's appetites, and the women already orbiting her, draw Lily into a world she was never meant to survive.",
+                views: "4.2M"
+            },
+            {
+                id: 5,
+                title: "Ruthless",
+                cover: "img/19.jpg",
+                genre: "Romance,gl,yuri,echi",
+                chapter: 139,
+                rating: 4.5,
+                status: "Completed",
+                author: "-",
+                description: "A long-running Korean GL pornhwa about a dark-haired woman with red eyes, a blonde with secrets of her own, and 139 chapters of adult intimacy that lives somewhere between obsession and tenderness. Ruthless braids art-world identity politics, secret affairs, and explicit romance across two seasons that never lose track of what the two leads actually want from each other. Full-color manhwa, sex-forward, deeply committed to the long arc.",
+                views: "2.9M"
+            },
+            {
+                id: 6,
+                title: "Ring my bell",
+                cover: "img/25.jpg",
+                genre: "Romance,gl,yuri,echi",
+                chapter: 67,
+                rating: 4.7,
+                status: "Ongoing",
+                author: "-",
+                description: "Mai Sohn is a webcomic author who has just been handed a dream commission: write a series about relationships for a major publisher. Inconveniently, her girlfriend has just dumped her. With a deadline closing in and zero inspiration, Mai sets her sights on a complicated subject closer to home, her neighbor Chungyeon. Chungyeon is friendly some days, awkward and weird the next, and the longer Mai spends watching her, the harder it becomes to tell which act either of them is performing.",
+                views: "2.6M"
+            },
+            {
+                id: 7,
+                title: "Love only the body",
+                cover: "img/21.jpg",
+                genre: "Romance,gl,yuri,echi",
+                chapter: 8,
+                rating: 4.6,
+                status: "Ongoing",
+                author: "-",
+                description: "I Want You to Only Love My Body",
+                views: "3.4M"
+            },
+            {
+                id: 8,
+                title: "Yuri Is My Job!",
+                cover: "img/28.jpg",
+                genre: "Romance,gl,yuri,echi",
+                chapter: 75,
+                rating: 4.4,
+                status: "Ongoing",
+                author: "-",
+                description: "Hime is a girl who has developed her cuteness as a deliberate act with the plan of marrying a billionaire. One day, she is more or less forced to work as a replacement for a girl injured by bumping into her in the street. The place of work is a concept cafe where the waitresses put on a show as though the cafe were run by the yuri cliche ojousama school. There's a large contrast between the performances and the off-duty staff.",
+                views: "1.5M"
+            },
+            {
+                id: 9,
+                title: "Kuzu Rouninsei, Jinsei ga Tsurai no de Yoru no Onee-san wo Yondemita",
+                cover: "img/22.jpg",
+                genre: "Romance,gl,yuri,echi",
+                chapter: 106,
+                rating: 4.8,
+                status: "Ongoing",
+                author: "Midnight",
+                description: "Makino failed her college entrance exam. Her only comfort is in her 2D game characters... until she found an ad for a call-girl who looked exactly like her favorite in-game waifu! The yuri love comedy between a gullible young woman and a street-wise call-girl begins now!",
+                views: "3.7M"
+            },
+            {
+                id: 10,
+                title: "Stop Fighting, Go to Bed",
+                cover: "img/23.jpg",
+                genre: "Romance,gl,yuri,echi",
+                chapter: 50,
+                rating: 4.9,
+                status: "Completed",
+                author: "Cipher",
+                description: "Stop Fighting, Go to Bed.",
+                views: "2.8M"
+            },
+            {
+                id: 11,
+                title: "Yuri Love Slave",
+                cover: "img/27.jpg",
+                genre: "Romance,gl,yuri,echi",
+                chapter: 18,
+                rating: 4.7,
+                status: "Ongoing",
+                author: "-",
+                description: "Asakura is an ordinary high school girl. Once upon a time, she accidentally saw Reina, the class president who was rude and stiff, going to a bookstore. Asakura followed the chairman, and discovered that book the chairman bought turn was a gay manga. Asakura, who was surprised by it, along with a feeling of shame, opened and read contents of the book, and over time something tickled her crotch. The devil's grandson whispered - 'Dear Asakura, don't you want to try the things in this book? Don't you want to feel kimochii?' Ignoring the angel's warning on her right shoulder, Asakura's plunged into the devil's seduction, and her gay adventure with Reina begins...",
+                views: "2.2M"
+            },
+            {
+                id: 12,
+                title: "Rezu fuuzoku ansorojii",
+                cover: "img/24.jpg",
+                genre: "Romance,gl,yuri,echi",
+                chapter: 8,
+                rating: 4.6,
+                status: "Ongoing",
+                author: "-",
+                description: "Vol 1 Cover: Homura Subaru. An anthology series featuring works by multiple artists including Homura Subaru, Iwami Kiyoko, Kodama Naoko, Mashimaru, Nanatsu Fuji, Ohsawa Yayoi, Renjyou Hani, and Katakura Ako. Vol 2 features additional artists including Namori, Mintarou, Ihara Rio, Kawanami Izumi, Aikawa Ryou, Sekihara, and more.",
+                views: "2.5M"
+            },
+            {
+                id: 13,
+                title: "Wee",
+                cover: "img/26.jpg",
+                genre: "Romance,comedi,drama,slice of life",
+                chapter: 439,
+                rating: 4.9,
+                status: "Ongoing",
+                author: "-",
+                description: "Di saat kangen sekolah dan bertemu teman-teman lagi, ada Amu yang kesehariannya di sekolah bisa kamu ikuti! Bersama teman-temannya yang berkelakuan aneh serta bodoh, mereka akan melalui masa SMA yang penuh suka, duka, cita, dan cinta!",
+                views: "1,8M"
+            },
+            {
+                id: 14,
+                title: "Tears on a Withered Flower",
+                cover: "img/29.jpg",
+                genre: "Romance,comedi,drama,slice of life,echi,adult",
+                chapter: 80,
+                rating: 5.6,
+                status: "Ongoing",
+                author: "-",
+                description: "Na Hae-soo's life unravels when her husband betrays her with an affair, leaving her burdened with debt and losing their child. In a devastating blow, she witnesses him with a younger woman. Broken and despondent, Na Hae-soo feels her life crumbling around her. However, a mysterious young man unexpectedly enters her life, asking to be taught about adult love. His vulnerability and sincerity begin to stir emotions within Na Hae-soo, challenging her to reconsider her path forward.",
+                views: "23jt"
+            }
+        ];
+
+        let currentFilter = 'all';
+        let currentSort = 'newest';
+        let bookmarkedMangaIds = JSON.parse(localStorage.getItem('bookmarks')) || [];
+        let isBookmarkPage = false;
+        let currentModalId = null;
+        let currentDisplayData = null;
+
+        // Render Grid
+        function renderGrid(data) {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+
+            let sourceData = data !== undefined ? data : mangaData;
+            let filteredData = [...sourceData];
+
+            // Apply genre/status filter (only when not on bookmark page showing custom data)
+            if (currentFilter !== 'all') {
+                if (currentFilter === 'completed') {
+                    filteredData = filteredData.filter(m => m.status.toLowerCase() === 'completed');
+                } else if (currentFilter === 'ongoing') {
+                    filteredData = filteredData.filter(m => m.status.toLowerCase() === 'ongoing');
+                } else {
+                    // Filter by genre tag match (case insensitive)
+                    filteredData = filteredData.filter(m =>
+                        m.genre.toLowerCase().split(',').map(g => g.trim()).includes(currentFilter.toLowerCase())
+                    );
+                }
+            }
+
+            // Apply search filter
+            const searchQuery = document.getElementById('search').value.toLowerCase();
+            if (searchQuery) {
+                filteredData = filteredData.filter(m =>
+                    m.title.toLowerCase().includes(searchQuery) ||
+                    m.author.toLowerCase().includes(searchQuery)
+                );
+            }
+
+            // Apply sort
+            if (currentSort === 'rating') {
+                filteredData.sort((a, b) => b.rating - a.rating);
+            } else if (currentSort === 'popular') {
+                filteredData.sort((a, b) => parseFloat(b.views) - parseFloat(a.views));
+            } else if (currentSort === 'title') {
+                filteredData.sort((a, b) => a.title.localeCompare(b.title));
+            }
+
+            if (filteredData.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1;">
+                        <div class="empty-state">
+                            <h3>Tidak ada manga ditemukan</h3>
+                            <p>Coba ubah filter atau pencarian Anda</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredData.forEach(manga => {
+                const isBookmarked = bookmarkedMangaIds.includes(manga.id);
+                const readLink = readLinks[manga.id] || '#';
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-image">
+                        <img src="${manga.cover}" alt="${manga.title}">
+                        <div class="card-overlay">
+                            <div class="overlay-buttons">
+                                <a class="btn-read" href="${readLink}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Baca</a>
+                                <button class="btn-bookmark ${isBookmarked ? 'active' : ''}" onclick="event.stopPropagation(); toggleBookmark(${manga.id})" title="Bookmark">
+                                    ${isBookmarked ? '✓' : '♡'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <div class="manga-tag">${manga.genre}</div>
+                        <h3 class="manga-title">${manga.title}</h3>
+                        <p class="manga-meta">Ch. ${manga.chapter} • ${manga.status}</p>
+                        <div class="manga-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span>${manga.rating}</span>
+                        </div>
+                    </div>
+                `;
+                card.onclick = () => openModal(manga.id);
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter by Genre
+        function filterByGenre(genre, btn) {
+            currentFilter = genre;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderGrid(isBookmarkPage ? mangaData.filter(m => bookmarkedMangaIds.includes(m.id)) : undefined);
+        }
+
+        // Sort Manga
+        function sortManga(sortBy) {
+            currentSort = sortBy;
+            renderGrid(isBookmarkPage ? mangaData.filter(m => bookmarkedMangaIds.includes(m.id)) : undefined);
+        }
+
+        // Search
+        document.getElementById('search').addEventListener('input', () => {
+            renderGrid(isBookmarkPage ? mangaData.filter(m => bookmarkedMangaIds.includes(m.id)) : undefined);
+        });
+
+        // Modal Functions
+        function openModal(mangaId) {
+            currentModalId = mangaId;
+            const manga = mangaData.find(m => m.id === mangaId);
+            const isBookmarked = bookmarkedMangaIds.includes(mangaId);
+            const readLink = readLinks[mangaId] || '#';
+
+            document.getElementById('modalImage').src = manga.cover;
+            document.getElementById('modalTitle').textContent = manga.title;
+            document.getElementById('modalMeta').innerHTML = `
+                <div class="meta-item">👤 ${manga.author}</div>
+                <div class="meta-item">📖 ${manga.chapter} chapters</div>
+                <div class="meta-item">👁️ ${manga.views}</div>
+            `;
+            document.getElementById('modalRating').textContent = manga.rating + '/5';
+            document.getElementById('modalDescription').textContent = manga.description;
+
+            // Set read link
+            const readLinkEl = document.getElementById('modalReadLink');
+            readLinkEl.href = readLink;
+
+            const bookmarkBtn = document.getElementById('modalBookmarkBtn');
+            bookmarkBtn.textContent = isBookmarked ? '✓ Bookmarked' : '+ Bookmark';
+            bookmarkBtn.classList.toggle('active', isBookmarked);
+
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // Bookmark Functions
+        function toggleBookmark(mangaId) {
+            const index = bookmarkedMangaIds.indexOf(mangaId);
+            if (index > -1) {
+                bookmarkedMangaIds.splice(index, 1);
+                showNotification('Bookmark dihapus');
+            } else {
+                bookmarkedMangaIds.push(mangaId);
+                showNotification('Ditambahkan ke bookmark');
+            }
+            localStorage.setItem('bookmarks', JSON.stringify(bookmarkedMangaIds));
+            renderGrid(isBookmarkPage ? mangaData.filter(m => bookmarkedMangaIds.includes(m.id)) : undefined);
+        }
+
+        function toggleModalBookmark() {
+            toggleBookmark(currentModalId);
+            const isBookmarked = bookmarkedMangaIds.includes(currentModalId);
+            const bookmarkBtn = document.getElementById('modalBookmarkBtn');
+            bookmarkBtn.textContent = isBookmarked ? '✓ Bookmarked' : '+ Bookmark';
+            bookmarkBtn.classList.toggle('active', isBookmarked);
+        }
+
+        // Bookmark Page
+        function toggleBookmarkPage() {
+            isBookmarkPage = !isBookmarkPage;
+            if (isBookmarkPage) {
+                const bookmarkedManga = mangaData.filter(m => bookmarkedMangaIds.includes(m.id));
+                renderGrid(bookmarkedManga);
+                document.getElementById('bookmarkBtn').style.color = 'var(--primary)';
+                showNotification(`${bookmarkedManga.length} manga dalam bookmark`);
+            } else {
+                renderGrid();
+                document.getElementById('bookmarkBtn').style.color = '';
+                showNotification('Kembali ke semua manga');
+            }
+        }
+
+        // Utilities
+        function scrollToGrid() {
+            document.getElementById('grid').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function toggleDarkMode() {
+            showNotification('Mode night 🌙');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') {
+                closeModal();
+            }
+        });
+
+        // Initial Render
+        renderGrid();
+    </script>
+</body>
+</html>
